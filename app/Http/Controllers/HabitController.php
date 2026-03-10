@@ -48,7 +48,7 @@ class HabitController extends Controller
 
     public function afficherUneHabit($id , Request $request) {
         $user = $request->user();
-        $habit = $user->habits->find($id);
+        $habit = $user->habits()->find($id);
 
         if (!$habit) {
             return response()->json(
@@ -61,6 +61,29 @@ class HabitController extends Controller
         return response()->json(
             [
                 'habit' => $habit
+            ],
+            200
+        );
+    }
+
+    public function updateHabit($id , Request $request) {
+        $user = $request->user();
+        $habit = $user->habits()->find($id);
+
+        if (!$habit) {
+            return response()->json([
+                'message' => "Cette habit n'existe pas."
+            ], 404);
+        }
+
+
+        $updatedHabit = $habit->update([
+            'title' => $request->title
+        ]);
+
+        return response()->json(
+            [
+                'habit' => $updatedHabit
             ],
             200
         );
