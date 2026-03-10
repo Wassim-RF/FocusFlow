@@ -23,10 +23,8 @@ class RegisterController extends Controller
                 'email' => $registerRequest->email,
                 'password' => $registerRequest->password
             ];
-
             $newUser = $authServices->createAccount($data);
 
-            Auth::login($newUser);
             $token = $newUser->createToken('auth-token')->plainTextToken;
 
             return response()->json(

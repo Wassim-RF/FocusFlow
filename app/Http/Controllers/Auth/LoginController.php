@@ -12,35 +12,34 @@ use Illuminate\Http\Request;
 class LoginController extends Controller
 {
     public function login(LoginRequest $loginRequest , AuthServices $authServices) {
-            $user = $authServices->existeEmail($loginRequest->email);
+        $user = $authServices->existeEmail($loginRequest->email);
 
-            if (!$user) {
-                return response()->json(
-                    [
-                        'error' => `Aucun compte n'est associé à cet email.`,
-                    ],
-                    401
-                );
-            }
-
-            if (!Hash::check($loginRequest->password , $user->password)) {
-                return response()->json(
-                    [
-                        'errore' => "Le mot de passe est incorrect.",
-                    ],
-                    401
-                );
-            }
-
-            Auth::login($user);
-            $token = $user->createToken('auth-token')->plainTextToken;
-
+        if (!$user) {
             return response()->json(
                 [
-                    'user' => $user,
-                    'token' => $token
+                    'error' => `Aucun compte n'est associé à cet email.`,
                 ],
-                200
+                401
             );
         }
+
+        if (!Hash::check($loginRequest->password , $user->password)) {
+            return response()->json(
+                [
+                    'errore' => "Le mot de passe est incorrect.",
+                ],
+                401
+            );
+        }
+        
+        $token = $user->createToken('auth-token')->plainTextToken;
+
+        return response()->json(
+            [
+                'user' => $user,
+                'token' => $token
+            ],
+            200
+        );
+    }
 }
