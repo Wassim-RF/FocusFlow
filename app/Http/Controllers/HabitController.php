@@ -77,13 +77,33 @@ class HabitController extends Controller
         }
 
 
-        $updatedHabit = $habit->update([
+        $habit->update([
             'title' => $request->title
         ]);
 
         return response()->json(
             [
-                'habit' => $updatedHabit
+                'habit' => $habit
+            ],
+            200
+        );
+    }
+
+    public function deleteHAbit($id , Request $request) {
+        $user = $request->user();
+        $habit = $user->habits()->find($id);
+
+        if (!$habit) {
+            return response()->json([
+                'message' => "Cette habit n'existe pas."
+            ], 404);
+        }
+
+        $habit->delete();
+
+        return response()->json(
+            [
+                'message' => 'Habit supprimer en succe'
             ],
             200
         );
