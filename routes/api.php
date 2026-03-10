@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\UserInfoController;
 use App\Http\Controllers\HabitController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,7 @@ Route::post('register' , [RegisterController::class , 'register']);
 Route::post('login' , [LoginController::class , 'login']);
 
 Route::middleware('auth:sanctum')->group(function() {
+    Route::get('me' , [UserInfoController::class , 'info']);
     // logout
     Route::post('logout' , [LogoutController::class , 'logout']);
 
