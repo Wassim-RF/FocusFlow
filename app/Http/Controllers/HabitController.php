@@ -89,7 +89,7 @@ class HabitController extends Controller
         );
     }
 
-    public function deleteHAbit($id , Request $request) {
+    public function deleteHabit($id , Request $request) {
         $user = $request->user();
         $habit = $user->habits()->find($id);
 
