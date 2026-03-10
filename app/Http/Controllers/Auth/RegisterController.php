@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Services\AuthServices;
 use Auth;
+use Hash;
 use Illuminate\Http\Request;
 
 class RegisterController extends Controller
@@ -21,7 +22,7 @@ class RegisterController extends Controller
             $data = [
                 'name' => $registerRequest->name,
                 'email' => $registerRequest->email,
-                'password' => $registerRequest->password
+                'password' => Hash::make($registerRequest->password)
             ];
             $newUser = $authServices->createAccount($data);
 

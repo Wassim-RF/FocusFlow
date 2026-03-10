@@ -17,7 +17,7 @@ class LoginController extends Controller
         if (!$user) {
             return response()->json(
                 [
-                    'error' => `Aucun compte n'est associé à cet email.`,
+                    'error' => "Aucun compte n'est associé à cet email.",
                 ],
                 401
             );

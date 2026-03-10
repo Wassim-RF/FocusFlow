@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\HabitRequest;
 use App\Services\HabitsServices;
 use Illuminate\Http\Request;
 
 class HabitController extends Controller
 {
-    public function showAllUserHabit(HabitsServices $habitsServices , Request $request) {
+    public function showAllUserHabit(Request $request) {
         $user = $request->user();
         $habits = $user->habits();
 
@@ -24,6 +25,24 @@ class HabitController extends Controller
                 'habits' => $habits
             ],
             200
+        );
+    }
+
+    public function createHabit(HabitsServices $habitsServices , HabitRequest $habitRequest , Request $request) {
+        $user = $request->user();
+
+        $data = [
+            'title' => $habitRequest->title,
+            'user_id' => $user->id
+        ];
+
+        $habit = $habitsServices->createHabit($data);
+
+        return response()->json(
+            [
+                'habit' => $habit
+            ],
+            201
         );
     }
 }
