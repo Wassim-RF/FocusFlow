@@ -28,7 +28,7 @@ class HabitController extends Controller
         );
     }
 
-    public function createHabit(HabitsServices $habitsServices , HabitRequest $habitRequest , Request $request) {
+    public function createHabit(Request $request, HabitRequest $habitRequest, HabitsServices $habitsServices) {
         $user = $request->user();
 
         $data = [
