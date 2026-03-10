@@ -27,6 +27,7 @@ Route::middleware('auth:sanctum')->group(function() {
     /* habits */
     // get
     Route::get('habits' , [HabitController::class , 'showAllUserHabit']);
+    Route::get('habits/{id}' , [HabitController::class , 'habits/{id}']);
 
     //post
     Route::post('habits' , [HabitController::class , 'createHabit']);

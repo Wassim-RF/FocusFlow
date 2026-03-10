@@ -10,7 +10,7 @@ class HabitController extends Controller
 {
     public function showAllUserHabit(Request $request) {
         $user = $request->user();
-        $habits = $user->habits();
+        $habits = $user->habits;
 
         if (!$habits) {
             return response()->json(
@@ -43,6 +43,26 @@ class HabitController extends Controller
                 'habit' => $habit
             ],
             201
+        );
+    }
+
+    public function afficherUneHabit($id , Request $request) {
+        $user = $request->user();
+        $habit = $user->habits->find($id);
+
+        if (!$habit) {
+            return response()->json(
+                [
+                    'message' => "Cette habit n'existe pas."
+                ]
+            );
+        }
+
+        return response()->json(
+            [
+                'habit' => $habit
+            ],
+            200
         );
     }
 }
