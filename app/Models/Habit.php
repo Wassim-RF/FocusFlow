@@ -8,6 +8,11 @@ class Habit extends Model
 {
     protected $fillable = [
         'title',
-        'target_days'
+        'target_days',
+        'user_id'
     ];
+
+    public function user() {
+        return $this->belongsTo(User::class);
+    }
 }
