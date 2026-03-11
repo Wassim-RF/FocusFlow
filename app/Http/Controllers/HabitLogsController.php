@@ -131,8 +131,36 @@ class HabitLogsController extends Controller
         return response()->json(
             [
                 "success" => true,
+                "data" => [],
+                "message" => "L'histoque d'habitude."
+            ],
+            201
+        );
+    }
+
+    public function userStatics(Request $request , $id , HabitLogsServices $habitLogsServices) {
+        $user = $request->user();
+        $habit = $user->habits()->find($id);
+
+        if (!$habit) {
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Cette habitude n'existe pas."
+                ],
+                404
+            );
+        }
+
+        return response()->json(
+            [
+                "success" => true,
                 "data" => [
-                    'habit' => $habit
+                    'streak' => $habitLogsServices->habitStreak($habit),
+                    'longest_streak' => $habitLogsServices->habitLongestStreak($habit),
+                    'complation_total' => $habitLogsServices->habitComplitionTotal($habit),
+                    'complation_rate_thisMounth' => $habitLogsServices->habitComplitionRateInMounth($habit)
                 ],
                 "message" => "L'histoque d'habitude."
             ],
