@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\HabitLogsRequest;
+use App\Http\Requests\HabitRequest;
+use App\Services\HabitLogsServices;
+use Illuminate\Http\Request;
+
+class HabitLogsController extends Controller
+{
+    public function HabitDone(Request $request , HabitLogsRequest $habitLogsRequest , $id , HabitLogsServices $habitLogsServices) {
+        $user = $request->user();
+        $habit = $user->habits()->find($id);
+
+        if (!$habit) {
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Cette habitude n'existe pas."
+                ],
+                404
+            );
+        }
+
+        $isDonneToday = $habitLogsServices->isDonneToday($habit->id);
+
+        if ($isDonneToday) {
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Vous avez déjà complété cette habitude aujourd'hui."
+                ],
+                409
+            );
+        }
+
+        $data = [
+            'habit_id' => $habit->id,
+            'note' => $habitLogsRequest->note
+        ];
+
+        $log = $habitLogsServices->createHabitLogs($data);
+
+        return response()->json(
+            [
+                "success" => true,
+                "data" => [
+                    'habit' => $habit,
+                    'log' => $log
+                ],
+                "message" => "Habitude complétée avec succès."
+            ],
+            201
+        );
+    }
+}

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('habit_logs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('habit_id')->constrained('habits')->onDelete('cascade');
-            $table->date('logged_at');
+            $table->date('logged_at')->useCurrent();
             $table->text('note')->nullable();
             $table->timestamps();
         });
