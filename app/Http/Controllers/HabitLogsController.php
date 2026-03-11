@@ -56,4 +56,45 @@ class HabitLogsController extends Controller
             201
         );
     }
+
+    public function logsHistorique(Request $request , $id) {
+        $user = $request->user();
+        $habit = $user->habits()->find($id);
+
+        if (!$habit) {
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Cette habitude n'existe pas."
+                ],
+                404
+            );
+        }
+
+        $logs = $habit->logs;
+
+        if (!$logs) {
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Cette habitude n'a accune log."
+                ],
+                404
+            );
+        }
+
+        return response()->json(
+            [
+                "success" => true,
+                "data" => [
+                    'habit' => $habit,
+                    'logs' => $logs
+                ],
+                "message" => "L'histoque d'habitude."
+            ],
+            201
+        );
+    }
 }
