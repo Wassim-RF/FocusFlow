@@ -97,4 +97,46 @@ class HabitLogsController extends Controller
             201
         );
     }
+
+    public function suprimeLog(Request $request , $id , $logId) {
+        $user = $request->user();
+        $habit = $user->habits()->find($id);
+
+        if (!$habit) {
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Cette habitude n'existe pas."
+                ],
+                404
+            );
+        }
+
+        $log = $habit->logs()->find($logId);
+
+        if (!$log) {
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Cette habitude n'a pas cette logs."
+                ],
+                404
+            );
+        }
+
+        $log->delete();
+
+        return response()->json(
+            [
+                "success" => true,
+                "data" => [
+                    'habit' => $habit
+                ],
+                "message" => "L'histoque d'habitude."
+            ],
+            201
+        );
+    }
 }

@@ -34,6 +34,7 @@ Route::middleware('auth:sanctum')->group(function() {
     //post
     Route::post('habits' , [HabitController::class , 'createHabit']);
     Route::post('habits/{id}/logs' , [HabitLogsController::class , 'HabitDone']);
+    Route::post('habits/{id}/logs/{logId}' , [HabitLogsController::class , 'suprimeLog']);
 
     //put
     Route::put('habits/{id}' , [HabitController::class , 'updateHabit']);
