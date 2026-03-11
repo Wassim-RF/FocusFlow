@@ -11,4 +11,8 @@ class habit_logs extends Model
         'logged_at',
         'note',
     ];
+
+    public function habit() {
+        return $this->belongsTo(Habit::class , 'habit_id');
+    }
 }

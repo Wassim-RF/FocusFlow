@@ -49,6 +49,6 @@ class User extends Authenticatable
     }
 
     public function habits() {
-        return $this->hasMany(Habit::class);
+        return $this->hasMany(Habit::class , 'user_id');
     }
 }

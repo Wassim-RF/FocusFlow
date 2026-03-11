@@ -17,6 +17,10 @@ class Habit extends Model
     ];
 
     public function user() {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class , 'user_id');
+    }
+
+    public function logs() {
+        return $this->hasMany(habit_logs::class , 'habit_id');
     }
 }
