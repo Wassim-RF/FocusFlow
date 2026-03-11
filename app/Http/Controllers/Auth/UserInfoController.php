@@ -12,8 +12,12 @@ class UserInfoController extends Controller
 
         return response()->json(
             [
-                'user' => $user
-            ],
+                    "success" => true, 
+                    "data" => [
+                        'user' => $user
+                    ], 
+                    "message" => "Votre  info"
+                ],
             200
         );
     }

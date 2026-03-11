@@ -10,7 +10,11 @@ class LogoutController extends Controller
     public function logout(Request $request) {
         $request->user()->currentAccessToken()->delete();
         return response()->json(
-            ['message' => 'logout en succe'],
+            [
+                "success" => true, 
+                "data" => [], 
+                "message" => "Logout en succe"
+            ],
             200
         );
     }

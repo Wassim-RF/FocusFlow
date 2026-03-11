@@ -15,14 +15,21 @@ class HabitController extends Controller
         if (!$habits) {
             return response()->json(
                 [
-                    'message' => "Il n ya acunne habits pour vous"
-                ]
+                    "success" => false, 
+                    "data" => [], 
+                    "message" => "Vous n'avez aucune habitude"
+                ],
+                401
             );
         }
 
         return response()->json(
             [
-                'habits' => $habits
+                "success" => true, 
+                "data" => [
+                    'habits' => $habits
+                ], 
+                "message" => "Voici vos habitudes"
             ],
             200
         );
@@ -40,42 +47,57 @@ class HabitController extends Controller
 
         return response()->json(
             [
-                'habit' => $habit
+                "success" => true,
+                "data" => [
+                    'habit' => $habit
+                ],
+                "message" => "Habitude créée avec succès"
             ],
             201
         );
     }
 
-    public function afficherUneHabit($id , Request $request) {
+    public function afficherUneHabit($id, Request $request) {
         $user = $request->user();
         $habit = $user->habits()->find($id);
 
         if (!$habit) {
             return response()->json(
                 [
-                    'message' => "Cette habit n'existe pas."
-                ]
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Cette habitude n'existe pas."
+                ],
+                404
             );
         }
 
         return response()->json(
             [
-                'habit' => $habit
+                "success" => true,
+                "data" => [
+                    'habit' => $habit
+                ],
+                "message" => "Voici votre habitude"
             ],
             200
         );
     }
 
-    public function updateHabit($id , Request $request) {
+    public function updateHabit($id, Request $request) {
         $user = $request->user();
         $habit = $user->habits()->find($id);
 
         if (!$habit) {
-            return response()->json([
-                'message' => "Cette habit n'existe pas."
-            ], 404);
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Cette habitude n'existe pas."
+                ],
+                404
+            );
         }
-
 
         $habit->update([
             'title' => $request->title
@@ -83,27 +105,38 @@ class HabitController extends Controller
 
         return response()->json(
             [
-                'habit' => $habit
+                "success" => true,
+                "data" => [
+                    'habit' => $habit
+                ],
+                "message" => "Habitude mise à jour avec succès"
             ],
             200
         );
     }
 
-    public function deleteHabit($id , Request $request) {
+    public function deleteHabit($id, Request $request) {
         $user = $request->user();
         $habit = $user->habits()->find($id);
 
         if (!$habit) {
-            return response()->json([
-                'message' => "Cette habit n'existe pas."
-            ], 404);
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Cette habitude n'existe pas."
+                ],
+                404
+            );
         }
 
         $habit->delete();
 
         return response()->json(
             [
-                'message' => 'Habit supprimer en succe'
+                "success" => true,
+                "data" => [],
+                "message" => "Habitude supprimée avec succès"
             ],
             200
         );

@@ -13,10 +13,16 @@ class RegisterController extends Controller
 {
     public function register(RegisterRequest $registerRequest , AuthServices $authServices) {
             $user = $authServices->existeEmail($registerRequest->email);
+
             if ($user) {
-                return response()->json([
-                        'message' => 'existe email'
-                    ]);
+                return response()->json(
+                    [
+                        "success" => false, 
+                        "data" => [], 
+                        "message" => "Il existe un utilisateur avec cet email"
+                    ],
+                    401
+                );
             }
 
             $data = [
@@ -30,8 +36,12 @@ class RegisterController extends Controller
 
             return response()->json(
                 [
-                        'user' => $newUser,
-                        'token' => $token
+                        "success" => true, 
+                        "data" => [
+                            'user' => $newUser,
+                            'token' => $token
+                        ], 
+                        "message" => "Bonjour $newUser->name, votre compt creer en succe"
                     ] , 
                     201
             );

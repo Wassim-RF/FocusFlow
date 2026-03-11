@@ -17,7 +17,9 @@ class LoginController extends Controller
         if (!$user) {
             return response()->json(
                 [
-                    'error' => "Aucun compte n'est associé à cet email.",
+                    "success" => false, 
+                    "data" => [], 
+                    "message" => "Acune utilisateur existe avec cet email."
                 ],
                 401
             );
@@ -26,7 +28,9 @@ class LoginController extends Controller
         if (!Hash::check($loginRequest->password , $user->password)) {
             return response()->json(
                 [
-                    'errore' => "Le mot de passe est incorrect.",
+                    "success" => false, 
+                    "data" => [], 
+                    "message" => "Mot de passe est incorrect"
                 ],
                 401
             );
@@ -36,8 +40,12 @@ class LoginController extends Controller
 
         return response()->json(
             [
-                'user' => $user,
-                'token' => $token
+                "success" => true, 
+                "data" => [
+                    'user' => $user,
+                    'token' => $token
+                ], 
+                "message" => "Bonjour $user->name"
             ],
             200
         );
