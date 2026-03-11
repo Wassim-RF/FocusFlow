@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\UserInfoController;
 use App\Http\Controllers\HabitController;
+use App\Http\Controllers\HabitLogsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +32,7 @@ Route::middleware('auth:sanctum')->group(function() {
 
     //post
     Route::post('habits' , [HabitController::class , 'createHabit']);
+    Route::post('habits/{id}/logs' , [HabitLogsController::class , 'HabitDone']);
 
     //put
     Route::put('habits/{id}' , [HabitController::class , 'updateHabit']);
