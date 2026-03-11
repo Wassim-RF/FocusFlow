@@ -22,7 +22,12 @@ class HabitRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => 'required|string|max:32'
+            'title'       => 'required|string|max:100',
+            'description' => 'nullable|string',
+            'frequency'   => 'required|in:daily,weekly,monthly',
+            'target_days' => 'required|integer|min:1',
+            'color'       => 'nullable|string',
+            'is_active'   => 'boolean'
         ];
     }
 }

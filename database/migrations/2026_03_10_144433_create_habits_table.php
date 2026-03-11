@@ -14,7 +14,11 @@ return new class extends Migration
         Schema::create('habits', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->integer('target_days')->default(0);
+            $table->text('description');
+            $table->enum('frequency' , ['daily' , 'weekly' , 'monthly']);
+            $table->integer('target_days');
+            $table->string('color');
+            $table->boolean('is_Active')->default(true);
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade'); 
             $table->timestamps();
         });

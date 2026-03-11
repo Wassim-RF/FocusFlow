@@ -8,7 +8,11 @@ class Habit extends Model
 {
     protected $fillable = [
         'title',
+        'description',
+        'frequency',
         'target_days',
+        'color',
+        'is_Active',
         'user_id'
     ];
 
