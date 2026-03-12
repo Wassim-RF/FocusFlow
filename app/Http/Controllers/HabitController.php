@@ -43,7 +43,6 @@ class HabitController extends Controller
             'description' => $habitRequest->description,
             'frequency' => $habitRequest->frequency,
             'target_days' => $habitRequest->target_days,
-            'color' => $habitRequest->color,
             'user_id' => $user->id
         ];
 

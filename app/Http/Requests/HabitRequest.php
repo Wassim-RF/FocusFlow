@@ -26,7 +26,6 @@ class HabitRequest extends FormRequest
             'description' => 'nullable|string',
             'frequency'   => 'required|in:daily,weekly,monthly',
             'target_days' => 'required|integer|min:1',
-            'color'       => 'nullable|string',
             'is_Active'   => 'boolean'
         ];
     }

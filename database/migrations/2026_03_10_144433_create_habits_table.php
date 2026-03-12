@@ -17,7 +17,6 @@ return new class extends Migration
             $table->text('description');
             $table->enum('frequency' , ['daily' , 'weekly' , 'monthly']);
             $table->integer('target_days');
-            $table->string('color');
             $table->boolean('is_Active')->default(true);
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade'); 
             $table->timestamps();
