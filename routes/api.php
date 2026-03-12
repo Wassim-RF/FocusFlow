@@ -31,6 +31,7 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::get('habits/{id}' , [HabitController::class , 'afficherUneHabit']);
     Route::get('habits/{id}/logs' , [HabitLogsController::class , 'logsHistorique']);
     Route::get('habits/{id}/stats' , [HabitLogsController::class , 'userStatics']);
+    Route::get('stats/overview' , [HabitLogsController::class , 'overview']);
 
     //post
     Route::post('habits' , [HabitController::class , 'createHabit']);

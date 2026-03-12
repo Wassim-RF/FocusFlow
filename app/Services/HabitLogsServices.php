@@ -62,11 +62,28 @@ class HabitLogsServices {
     public function habitComplitionTotal($habit) {
         return $habit->logs()->count();
     }
+
     public function habitComplitionRateInMounth($habit) {
         $logsCount = $habit->logs()->whereMonth('logged_at' , Carbon::now()->month)->whereYear('logged_at' , Carbon::now()->year)->count();
 
         $complitionRate = round(($logsCount / Carbon::now()->day) * 100);
 
         return $complitionRate . "%";
+    }
+
+    public function totalHabit($user) {
+        return $user->habits()->count();
+    }
+
+    public function totalActiveHabit($user) {
+        return $user->habits()->where('is_Active' , true)->count();
+    }
+
+    public function completedTodayHabit($user) {
+        $habits = $user->habits()->whereHas('logs' , function ($query) {
+            $query->whereDate('logged_at' , Carbon::today());
+        })->get();
+
+        return $habits;
     }
 }

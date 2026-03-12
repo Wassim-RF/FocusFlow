@@ -167,4 +167,33 @@ class HabitLogsController extends Controller
             201
         );
     }
+
+    public function overview(Request $request , HabitLogsServices $habitLogsServices) {
+        $user = $request->user();
+        $habit = $user->habits();
+
+        if (!$habit) {
+            return response()->json(
+                [
+                    "success" => false,
+                    "data" => [],
+                    "message" => "Vous n'avez accune habitude."
+                ],
+                404
+            );
+        }
+
+        return response()->json(
+            [
+                "success" => true,
+                "data" => [
+                    'totalHabit' => $habitLogsServices->totalHabit($user),
+                    'totalActiveHabit' => $habitLogsServices->totalActiveHabit($user),
+                    'completedTodayHabit' => $habitLogsServices->completedTodayHabit($user)
+                ],
+                "message" => "L'histoque d'habitude."
+            ],
+            201
+        );
+    }
 }
