@@ -22,8 +22,7 @@ class HabitLogsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'habit_id'  => 'required|integer|exists:habits,id',
-            'note'      => 'nullable|string',
+            'note'      => 'nullable|string'
         ];
     }
 }

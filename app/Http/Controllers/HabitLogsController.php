@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class HabitLogsController extends Controller
 {
-    public function HabitDone(Request $request , HabitLogsRequest $habitLogsRequest , $id , HabitLogsServices $habitLogsServices) {
+    public function HabitDone(Request $request , $id , HabitLogsRequest $habitLogsRequest , HabitLogsServices $habitLogsServices) {
         $user = $request->user();
         $habit = $user->habits()->find($id);
 
@@ -38,7 +38,7 @@ class HabitLogsController extends Controller
         }
 
         $data = [
-            'habit_id' => $habit->id,
+            'habit_id' => $id,
             'note' => $habitLogsRequest->note
         ];
 

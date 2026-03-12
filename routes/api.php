@@ -29,18 +29,23 @@ Route::middleware('auth:sanctum')->group(function() {
     // get
     Route::get('habits' , [HabitController::class , 'showAllUserHabit']);
     Route::get('habits/{id}' , [HabitController::class , 'afficherUneHabit']);
-    Route::get('habits/{id}/logs' , [HabitLogsController::class , 'logsHistorique']);
-    Route::get('habits/{id}/stats' , [HabitLogsController::class , 'userStatics']);
-    Route::get('stats/overview' , [HabitLogsController::class , 'overview']);
 
     //post
     Route::post('habits' , [HabitController::class , 'createHabit']);
-    Route::post('habits/{id}/logs' , [HabitLogsController::class , 'HabitDone']);
-    Route::post('habits/{id}/logs/{logId}' , [HabitLogsController::class , 'suprimeLog']);
 
     //put
     Route::put('habits/{id}' , [HabitController::class , 'updateHabit']);
 
     //delete
     Route::delete('habits/{id}' , [HabitController::class , 'deleteHabit']);
+
+    /* Habit Logs */
+    //get
+    Route::get('habits/{id}/logs' , [HabitLogsController::class , 'logsHistorique']);
+    Route::get('habits/{id}/stats' , [HabitLogsController::class , 'userStatics']);
+    Route::get('stats/overview' , [HabitLogsController::class , 'overview']);
+
+    //post
+    Route::post('habits/{id}/logs' , [HabitLogsController::class , 'HabitDone']);
+    Route::post('habits/{id}/logs/{logId}' , [HabitLogsController::class , 'suprimeLog']);
 });

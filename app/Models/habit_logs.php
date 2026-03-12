@@ -12,6 +12,12 @@ class habit_logs extends Model
         'note',
     ];
 
+    public $timestamps = false;
+
+    protected $casts = [
+        'logged_at' => 'datetime',
+    ];
+
     public function habit() {
         return $this->belongsTo(Habit::class , 'habit_id');
     }
