@@ -132,7 +132,7 @@ class HabitLogsController extends Controller
             [
                 "success" => true,
                 "data" => [],
-                "message" => "L'histoque d'habitude."
+                "message" => "Logs suprimme en succe."
             ],
             201
         );
